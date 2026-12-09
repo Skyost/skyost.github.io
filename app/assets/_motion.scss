@@ -1,0 +1,21 @@
+$outgoing-arrow: translate(2px, -2px);
+$lifted-icon: translateY(-2px) rotate(-5deg);
+
+// Keep the hit area still while its artwork responds to the pointer or keyboard.
+@mixin move-child($child, $transform) {
+  @media (prefers-reduced-motion: no-preference) {
+    #{$child} {
+      transition: transform var(--motion-interaction);
+    }
+
+    &:focus-visible #{$child} {
+      transform: $transform;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover #{$child} {
+        transform: $transform;
+      }
+    }
+  }
+}

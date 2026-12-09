@@ -22,3 +22,6 @@ old_version.zip
 .env
 .env.*
 !.env.example
+
+# Playwright output
+test-results

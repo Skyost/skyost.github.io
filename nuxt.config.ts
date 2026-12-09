@@ -1,106 +1,52 @@
-import { defineNuxtConfig } from 'nuxt/config'
-import StylelintPlugin from 'vite-plugin-stylelint'
-import eslintPlugin from '@nabla/vite-plugin-eslint'
-import { siteMeta } from './site/meta'
+const origin = 'https://skyost.eu'
 
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-
   modules: [
     '@nuxt/eslint',
-    'nuxt-cname-generator',
-    '@bootstrap-vue-next/nuxt',
     '@nuxtjs/i18n',
-    '@nuxtjs/sitemap',
     '@nuxtjs/robots',
-    'nuxt-link-checker',
-    '@nuxt/icon'
+    '@nuxtjs/sitemap',
+    '@openvue/nuxt-module',
+    'nuxt-link-checker'
   ],
-  ssr: true,
-
   app: {
     head: {
-      title: siteMeta.title,
-      meta: [
-        { name: 'theme-color', content: '#0c7cd5' }
-      ],
-      link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
-      ]
+      link: [{ rel: 'icon', href: '/favicon.ico' }],
+      // Same color as --paper in app/assets/base.scss.
+      meta: [{ name: 'theme-color', content: '#f7f7f0' }]
     }
   },
-
   css: [
-    '~/assets/app.scss'
+    '@fontsource/young-serif/latin-400.css',
+    '@fontsource-variable/dm-sans',
+    '~/assets/base.scss'
   ],
-
   site: {
-    url: siteMeta.url,
-    name: siteMeta.title,
+    url: origin,
+    name: 'Skyost',
     trailingSlash: true
   },
-  compatibilityDate: '2024-07-01',
-
-  nitro: {
-    prerender: {
-      routes: ['/']
-    }
-  },
-
+  compatibilityDate: '2026-12-01',
   vite: {
-    plugins: [
-      StylelintPlugin(),
-      eslintPlugin()
-    ]
+    optimizeDeps: { include: ['recaptcha-v3'] }
   },
-
-  cname: {
-    host: siteMeta.url
-  },
-
-  eslint: {
-    config: {
-      stylistic: true
-    }
-  },
-
+  eslint: { config: { stylistic: true } },
   i18n: {
-    baseUrl: siteMeta.url,
-    locales: [
-      {
-        code: 'en',
-        file: 'en.ts',
-        language: 'en-US'
-      },
-      {
-        code: 'fr',
-        file: 'fr.ts',
-        language: 'fr-FR'
-      }
-    ],
-    langDir: 'i18n/locales',
+    baseUrl: origin,
     defaultLocale: 'en',
-    strategy: 'no_prefix',
-    trailingSlash: true,
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'language',
-      redirectOn: 'root'
-    },
-    compilation: {
-      escapeHtml: false,
-      strictMessage: false
-    }
+    strategy: 'prefix_except_default',
+    locales: [
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.ts' },
+      { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.ts' }
+    ],
+    detectBrowserLanguage: false
   },
-
-  icon: {
-    class: 'vue-icon'
+  primevue: {
+    autoImport: false,
+    components: { include: ['Button', 'Dialog', 'InputText', 'Textarea', 'Message'] },
+    directives: { include: [] },
+    composables: { include: [] },
+    options: { unstyled: true }
   },
-
-  linkChecker: {
-    failOnError: false,
-    skipInspections: [
-      'link-text'
-    ]
-  }
+  sitemap: { sitemaps: false }
 })

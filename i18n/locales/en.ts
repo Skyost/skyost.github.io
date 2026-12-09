@@ -1,72 +1,68 @@
 export default {
-  site: 'The personal website of Hugo Delaunay, also known as Skyost, yet another developer.',
-  me: {
-    description1: 'My IRL name is <strong>Hugo Delaunay</strong> (it\'s been more than ten years now that I\'m using <q><strong>Skyost</strong></q> on the internet) and I\'m an amateur developer.',
-    description2: 'You\'ll find on this website some information about me but also about my work.'
+  meta: {
+    title: 'Skyost · Yet Another Developer',
+    description: 'Apps, games, maths lessons and Flutter libraries by Hugo Delaunay, also known as Skyost, yet another developer.'
   },
-  skills: {
-    title: 'My skills',
-    skill: {
-      desktop: 'It\'s been some years now that I develop <strong>computer</strong> programs.',
-      mobile: 'I\'m also developing some apps for <strong>Android</strong> and <strong>iOS</strong> devices.',
-      web: 'I\'m sometimes working on <strong>web</strong> applications.'
-    }
+  nav: {
+    skip: 'Skip to content',
+    label: 'Main navigation',
+    projects: 'Projects',
+    libraries: 'Libraries',
+    contact: 'Contact',
+    language: 'Lire en français'
+  },
+  hero: {
+    hello: 'Hello, I’m',
+    intro: 'Mathematics teacher (French agrégation), coding enthusiast — and tinkerer with all things tech.',
+    browse: 'Explore my projects',
+    avatar: 'My Skyost avatar.',
+    photoCaption: 'Me (Hugo D.)',
+    photoDescription: 'My photo by the sea.',
+    showPhoto: 'See my photo',
+    showAvatar: 'Back to my avatar'
   },
   projects: {
     title: 'My projects',
-    description1: 'You will find below two personal projects that I really want to share with you.',
-    project: {
-      werewolf: {
-        name: 'Mobile Werewolf',
-        description: 'Mobile Werewolf is an unofficial mobile version of the famous board game <q>Mafia</q>. The concept is simple : you and your friends are the inhabitants of a strange village where some of you turn into nasty werewolves at night.',
-        image: 'werewolf/en'
-      },
-      authenticator: {
-        name: 'Open Authenticator',
-        description: 'Open Authenticator is a two factor authentication application, free and open-source. It allows all users to save their TOTPs (Time-Based One-Time Password) and to synchronize them between their devices so that they can be used as the second factor in the 2FA process.',
-        image: 'openauthenticator'
-      }
-    },
-    description2: 'If you want to see more projects, feel free to check out my <a href="https://github.com/Skyost">Github</a> profile. If you like what I do, or if you just want to support me, then you can make a donation using PayPal.',
-    description3: 'Anyway, any help is greatly appreciated !'
+    filters: 'Filter projects',
+    categories: { all: 'All', apps: 'Apps', education: 'Education', games: 'Games' },
+    count: 'No projects shown | One project shown | {count} projects shown',
+    focale: 'A photo and vector editor for retouching pictures, drawing and working with layers.',
+    cafe: 'The teaching planner I use to prepare lessons and organise my week.',
+    werewolf: 'Play Werewolf with friends. One phone is all you need to run the game.',
+    authenticator: 'An open-source app to generate and sync your two-factor authentication codes.',
+    maths: 'My maths lessons, classroom activities and worked exercises, ready to read or print.',
+    githubTitle: 'What else?',
+    githubIntro: 'I also share my tools, experiments and their source code on GitHub.',
+    githubLink: 'Browse my repositories'
+  },
+  libraries: {
+    title: 'My libraries',
+    all: 'See all my packages on pub.dev',
+    intro: 'I also publish building blocks for other developers to use in their Flutter apps.',
+    bonsoir: 'Find services on the local network and broadcast your own.',
+    rate: 'Invite people to rate an app when the time is right.',
+    storage: 'A simple and secure storage system for Flutter.'
   },
   contact: {
-    title: 'Contact me',
-    name: {
-      label: 'First and last name / Pseudonym',
-      placeholder: 'Enter your first and last name / Pseudonym',
-      help: 'I need to know who I am talking to !'
-    },
-    email: {
-      label: 'E-mail address',
-      placeholder: 'Enter your e-mail address',
-      help: 'And I also need to send you a reply 😊'
-    },
-    subject: {
-      label: 'Subject',
-      placeholder: 'Enter your message\'s subject',
-      help: 'Tell me what are we going to talk about !'
-    },
-    message: {
-      label: 'Message',
-      placeholder: 'Enter your message',
-      help: 'Minimum 100 characters.'
-    },
-    submit: 'Send',
-    recaptcha: 'Protected by <a href="https://www.google.com/recaptcha/">reCaptcha</a>.',
-    success: 'Message sent with success.',
-    error: 'Error while sending your message. Please try again later.'
+    title: 'Get in touch',
+    intro: 'Have a question about a project, an idea to share with me, or just want to say hello? Drop me a line.',
+    name: 'Name or nickname',
+    email: 'Email address',
+    subject: 'Subject',
+    message: 'Message',
+    hint: 'At least {min} characters.',
+    submit: 'Send message',
+    javascript: 'Please enable JavaScript to send a message.',
+    sending: 'Sending…',
+    success: 'Thanks, your message has been sent.',
+    error: 'Your message could not be sent. Please try again.',
+    protection: 'This form is protected by reCAPTCHA.',
+    privacy: 'Privacy',
+    terms: 'Terms',
+    profiles: 'My profiles'
   },
-  navbar: {
-    me: 'Skyost',
-    skills: 'My skills',
-    projects: 'My projects',
-    contact: 'Contact me'
-  },
-  error: {
-    title: 'Error',
-    pageNotFound: 'Page not found',
-    description: 'You can keep browsing by going to <a href="javascript:history.back()">the previous page</a> or by going to <a href="/public">the home page</a>.',
-    contactMe: 'If something should be here, please <a href="/public#contact">report it</a> to me.'
-  }
+  support: 'Support my projects',
+  close: 'Close',
+  footer: { top: 'Back to top' },
+  error: { missing: 'Page not found', other: 'Something went wrong', home: 'Back to the homepage' }
 }

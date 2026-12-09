@@ -1,72 +1,68 @@
 export default {
-  site: 'Le site web personnel de Hugo Delaunay, aussi connu sous le nom de Skyost, encore un autre développeur.',
-  me: {
-    description1: 'Mon nom IRL est <strong>Hugo Delaunay</strong> (cela fait désormais plus de dix ans que j\'utilise le pseudonyme <q><strong>Skyost</strong></q> sur internet) et je suis développeur amateur.',
-    description2: 'Vous trouverez sur ce site web quelques informations sur moi mais aussi sur mes différents travaux.'
+  meta: {
+    title: 'Skyost · Yet Another Developer',
+    description: 'Les applications, les jeux, les cours de maths et les bibliothèques Flutter de Hugo Delaunay, alias Skyost, encore un autre développeur.'
   },
-  skills: {
-    title: 'Mes compétences',
-    skill: {
-      desktop: 'Cela fait quelques années que je développe des programmes pour <strong>ordinateurs</strong>.',
-      mobile: 'Je développe également des applications et des librairies pour <strong>Android</strong> et <strong>iOS</strong>.',
-      web: 'Il m\'arrive de travailler sur certains projets <strong>web</strong> !'
-    }
+  nav: {
+    skip: 'Aller au contenu',
+    label: 'Navigation principale',
+    projects: 'Projets',
+    libraries: 'Bibliothèques',
+    contact: 'Contact',
+    language: 'Read in English'
+  },
+  hero: {
+    hello: 'Bonjour, moi c’est',
+    intro: 'Professeur agrégé de mathématiques, amateur de développement — et de bidouilles informatiques en tout genre.',
+    browse: 'Parcourir mes projets',
+    avatar: 'Mon avatar de Skyost.',
+    photoCaption: 'Moi (Hugo D.)',
+    photoDescription: 'Ma photo au bord de la mer.',
+    showPhoto: 'Voir ma photo',
+    showAvatar: 'Revoir mon avatar'
   },
   projects: {
     title: 'Mes projets',
-    description1: 'Vous trouverez ci-dessous deux projets personnels que je souhaite particulièrement vous faire découvrir.',
-    project: {
-      werewolf: {
-        name: 'Mobile Werewolf',
-        description: 'Mobile Werewolf est une version mobile non officielle du célèbre jeu de société <q>Les Loups-garous de Thiercelieux</q>. Le concept est simple : vous et vos amis êtes les habitants d\'un étrange village où certains d\'entre-vous deviennent de méchants loups-garous la nuit tombée.',
-        image: 'werewolf/fr'
-      },
-      authenticator: {
-        name: 'Open Authenticator',
-        description: 'Open Authenticator est une application d\'authentification à deux facteurs multiplateforme, gratuite et open-source. Elle permet à ses utilisateurs d\'enregistrer leurs TOTPs (Time-Based One-Time Password) et de les synchroniser entre leurs appareils afin de pouvoir server de facteur d\'authentification lors d\'une connexion.',
-        image: 'openauthenticator'
-      }
-    },
-    description2: 'Si vous souhaitez voir plus de mes projets, vous pouvez consulter mon profil sur <a href="https://github.com/Skyost">Github</a>. Si vous aimez ce que je fais, ou si vous souhaitez juste me supporter, alors vous pouvez me faire un don via PayPal.',
-    description3: 'Toute aide est grandement appréciée !'
+    filters: 'Filtrer les projets',
+    categories: { all: 'Tout', apps: 'Applications', education: 'Enseignement', games: 'Jeux' },
+    count: 'Aucun projet affiché | Un projet affiché | {count} projets affichés',
+    focale: 'Un éditeur photo et vectoriel pour retoucher une image, dessiner et travailler par calques.',
+    cafe: 'Mon carnet de bord d’enseignant pour préparer les séances et organiser la semaine.',
+    werewolf: 'Le jeu des loups-garous entre amis. Un téléphone suffit pour mener la partie.',
+    authenticator: 'Une application libre pour générer et synchroniser ses codes de double authentification.',
+    maths: 'Mes cours, activités et exercices corrigés, à consulter en ligne ou à imprimer.',
+    githubTitle: 'Et les autres ?',
+    githubIntro: 'Je partage aussi mes outils, mes expériences et leurs sources sur GitHub.',
+    githubLink: 'Voir mes dépôts'
+  },
+  libraries: {
+    title: 'Mes bibliothèques',
+    all: 'Voir tous mes paquets sur pub.dev',
+    intro: 'Je publie aussi des briques que d’autres développeurs peuvent utiliser dans leurs applications Flutter.',
+    bonsoir: 'Découvrir les services du réseau local et y annoncer le sien.',
+    rate: 'Inviter les utilisateurs à noter une application au moment choisi.',
+    storage: 'Un système de stockage simple et sécurisé pour Flutter.'
   },
   contact: {
     title: 'Me contacter',
-    name: {
-      label: 'Nom et prénom / Pseudonyme',
-      placeholder: 'Entrez votre nom et prénom / pseudonyme',
-      help: 'J\'ai besoin de savoir à qui je parle !'
-    },
-    email: {
-      label: 'Adresse e-mail',
-      placeholder: 'Entrez votre adresse e-mail',
-      help: 'J\'ai également besoin de vous envoyer une réponse 😊'
-    },
-    subject: {
-      label: 'Objet',
-      placeholder: 'Entrez l\'objet de votre message',
-      help: 'Dîtes-moi à propos de quoi vous souhaitez parler !'
-    },
-    message: {
-      label: 'Message',
-      placeholder: 'Entrez votre message',
-      help: 'Minimum 100 caractères.'
-    },
-    submit: 'Envoyer',
-    recaptcha: 'Protégé par <a href="https://www.google.com/recaptcha/">reCaptcha</a>.',
-    success: 'Message transmis avec succès.',
-    error: 'Erreur pendant l\'envoi du message. Veuillez réessayer plus tard.'
+    intro: 'Une question sur un projet, une idée à me partager ou simplement envie d’échanger ? Écrivez-moi.',
+    name: 'Nom ou pseudonyme',
+    email: 'Adresse e-mail',
+    subject: 'Objet',
+    message: 'Message',
+    hint: '{min} caractères minimum.',
+    submit: 'Envoyer le message',
+    javascript: 'Activez JavaScript pour envoyer un message.',
+    sending: 'Envoi en cours…',
+    success: 'Merci, votre message a bien été envoyé.',
+    error: 'Le message n’a pas pu être envoyé. Vous pouvez réessayer.',
+    protection: 'Formulaire protégé par reCAPTCHA.',
+    privacy: 'Confidentialité',
+    terms: 'Conditions',
+    profiles: 'Mes profils'
   },
-  navbar: {
-    me: 'Skyost',
-    skills: 'Mes compétences',
-    projects: 'Mes projets',
-    contact: 'Me contacter'
-  },
-  error: {
-    title: 'Erreur',
-    pageNotFound: 'Page non trouvée',
-    description: 'Vous pouvez continuer votre navigation en allant sur <a href="javascript:history.back()">la page précédente</a> ou en allant sur <a href="/public">la page d\'accueil</a>.',
-    contactMe: 'Si quelque chose devait se trouver ici, n\'hésitez pas à <a href="/public#contact">me contacter</a> pour me le signaler.'
-  }
+  support: 'Soutenir mes projets',
+  close: 'Fermer',
+  footer: { top: 'Haut de page' },
+  error: { missing: 'Page introuvable', other: 'Une erreur est survenue', home: 'Retour à l’accueil' }
 }

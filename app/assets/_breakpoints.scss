@@ -1,0 +1,9 @@
+$tablet: 850px;
+$phone: 600px;
+$narrow: 400px;
+
+@mixin below($width) {
+  @media (width <= #{$width}) {
+    @content;
+  }
+}

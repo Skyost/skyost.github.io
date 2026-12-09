@@ -1,0 +1,54 @@
+// Design tokens shared by base.scss and every component.
+:root {
+  // Colors
+  --paper: #f7f7f0;
+  --card: #fffef9;
+  --field: #fff;
+  --on-dark: #fff;
+  --ink: #1b3234;
+  --muted: #4e625f;
+  --rule: #cdd5c9;
+  --field-border: #aebcb1;
+  --blue: #2249a6;
+  --blue-dark: #173987;
+  --sage: #e9efe9;
+  --deep: #213e40;
+  --deep-muted: #d3e2da;
+  --sand: #e6d39e;
+  --success: #275b3c;
+  --danger: #983d35;
+  --focus: #98610c;
+  --selection: #d3e2f8;
+  --selection-ink: #173a53;
+
+  // Type
+  --serif: 'Young Serif', georgia, serif;
+  --sans: 'DM Sans Variable', system-ui, sans-serif;
+  --text-xs: .78rem;
+  --text-s: .86rem;
+  --text-m: .93rem;
+  --weight-strong: 600;
+  --underline-offset: .2em;
+
+  // Spacing
+  --space-3xs: .25rem;
+  --space-2xs: .4rem;
+  --space-xs: .6rem;
+  --space-s: .8rem;
+  --space-m: 1rem;
+  --space-l: 1.25rem;
+  --space-xl: 1.6rem;
+  --space-2xl: 2rem;
+  --section-space: clamp(2.75rem, 5vw, 4.75rem);
+
+  // Interactive controls
+  --touch-target-min: 44px;
+  --motion-interaction: 180ms ease-out;
+  --entrance-opacity: .22;
+  --entrance-distance: var(--space-l);
+
+  // Shapes
+  --radius-s: .5rem;
+  --radius-m: .7rem;
+  --radius-pill: 2rem;
+}
