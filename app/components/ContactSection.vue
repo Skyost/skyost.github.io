@@ -157,6 +157,8 @@ async function submit() {
 @use '~/assets/breakpoints' as *;
 @use '~/assets/motion';
 
+$plane-lift: motion.$outgoing-arrow rotate(5deg);
+
 .profiles {
   display: flex;
   flex-wrap: wrap;
@@ -177,7 +179,7 @@ async function submit() {
     background: var(--card);
     font-size: var(--text-s);
     font-weight: var(--weight-strong);
-    transition: background-color .15s, border-color .15s;
+    transition: background-color var(--motion-interaction), border-color var(--motion-interaction);
 
     @include motion.move-child('.brand-icon', motion.$lifted-icon);
 
@@ -255,7 +257,7 @@ small {
   margin-top: var(--space-3xs);
 
   &:enabled {
-    @include motion.move-child('svg', translate(2px, -2px) rotate(5deg));
+    @include motion.move-child('svg', $plane-lift);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -266,7 +268,7 @@ small {
 }
 
 @keyframes send-plane {
-  0% { transform: translate(2px, -2px) rotate(5deg); }
+  0% { transform: $plane-lift; }
   45% { opacity: 0; transform: translate(8px, -8px); }
   46% { opacity: 0; transform: translate(-4px, 4px); }
   100% { opacity: 1; transform: none; }

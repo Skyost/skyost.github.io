@@ -6,7 +6,10 @@ export default defineNuxtPlugin(({ vueApp }) => {
     return
   }
 
-  const seen = new Set<string>()
+  // Ids let a card re-rendered by a filter remember that it was already shown.
+  // Elements without an id fall back to themselves, so they never share a key.
+  const seen = new Set<string | Element>()
+  const key = (element: Element) => element.id || element
   const playing = new Map<Element, Animation>()
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
   // Leave enough of the card on screen to see it move, even during a slow scroll.
@@ -14,12 +17,12 @@ export default defineNuxtPlugin(({ vueApp }) => {
   const observer = new IntersectionObserver((entries) => {
     let delay = 0
     for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting || !target.isConnected || seen.has(target.id)) continue
+      if (!isIntersecting || !target.isConnected || seen.has(key(target))) continue
       observer.unobserve(target)
       const staged = target.classList.contains('entrance-pending')
       target.classList.remove('entrance-pending')
       if (!motion.matches || target.contains(document.activeElement)) {
-        seen.add(target.id)
+        seen.add(key(target))
         continue
       }
 
@@ -33,7 +36,7 @@ export default defineNuxtPlugin(({ vueApp }) => {
       playing.set(target, entrance)
       entrance.onfinish = () => {
         playing.delete(target)
-        seen.add(target.id)
+        seen.add(key(target))
       }
       delay = Math.min(delay + 55, 110)
     }
@@ -43,7 +46,7 @@ export default defineNuxtPlugin(({ vueApp }) => {
     observer.unobserve(element)
     element.classList.remove('entrance-pending')
     playing.get(element)?.finish()
-    seen.add(element.id)
+    seen.add(key(element))
   }
 
   function onFocus(event: FocusEvent) {
@@ -52,21 +55,21 @@ export default defineNuxtPlugin(({ vueApp }) => {
 
   const directive: ObjectDirective<HTMLElement> = {
     mounted(element, { value }) {
-      if (seen.has(element.id)) return
+      if (seen.has(key(element))) return
       const { top, bottom } = element.getBoundingClientRect()
       if (top >= window.innerHeight - inset || bottom <= inset) {
         element.classList.add('entrance-pending')
       }
       else if (value !== undefined) {
         // Already-visible filter results use the gallery's own movement.
-        seen.add(element.id)
+        seen.add(key(element))
         return
       }
       element.addEventListener('focusin', onFocus)
       observer.observe(element)
     },
     updated(element, { value, oldValue }) {
-      if (value === oldValue || seen.has(element.id)) return
+      if (value === oldValue || seen.has(key(element))) return
       const { top, bottom } = element.getBoundingClientRect()
       if (top < window.innerHeight && bottom > 0) show(element)
     },

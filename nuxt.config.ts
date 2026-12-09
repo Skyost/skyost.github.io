@@ -12,7 +12,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       link: [{ rel: 'icon', href: '/favicon.ico' }],
-      // Same color as --paper in app/assets/base.scss.
+      // Same color as --paper in app/assets/_tokens.scss.
       meta: [{ name: 'theme-color', content: '#f7f7f0' }]
     }
   },

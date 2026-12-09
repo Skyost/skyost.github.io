@@ -137,7 +137,7 @@ test('switching portraits swaps the name and alias and keeps the selected portra
   await expect(page.getByRole('button', { name: 'See my photo' })).toBeFocused()
 })
 
-test('contact and footer open the same support dialog and recover keyboard focus', async ({ page }) => {
+test('contact and footer open the same support dialog, show its focus ring only for the keyboard and recover focus', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 })
   await page.goto('/fr/#contact')
   const trigger = { name: 'Soutenir mes projets', exact: true }
@@ -150,6 +150,7 @@ test('contact and footer open the same support dialog and recover keyboard focus
 
   await contact.press('Enter')
   await expect(close).toBeFocused()
+  await expect(close).toHaveCSS('outline-style', 'solid')
   await expect(paypal).toHaveAttribute('href', 'https://paypal.me/Skyost')
   await expect(kofi).toHaveAttribute('href', 'https://ko-fi.com/Skyost')
   await page.keyboard.press('Tab')
@@ -164,6 +165,8 @@ test('contact and footer open the same support dialog and recover keyboard focus
 
   await footer.click()
   await expect(dialog).toBeInViewport({ ratio: 1 })
+  await expect(close).toBeFocused()
+  await expect(close).toHaveCSS('outline-style', 'none')
   await close.click()
   await expect(dialog).toBeHidden()
   await expect(footer).toBeFocused()

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ArrowRight, ArrowUpRight } from '@lucide/vue'
-import { useGridReflow } from '~/composables/useGridReflow'
 import { categories, github, projects, type Category } from '~/data/portfolio'
 
 const interactive = useInteractive()

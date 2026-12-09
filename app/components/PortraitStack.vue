@@ -56,7 +56,7 @@ function switchPortrait() {
         :class="{ front: !showPhoto }"
       >
         <img
-          src="/images/skyost.png"
+          src="/images/skyost.webp"
           width="512"
           height="512"
           fetchpriority="high"

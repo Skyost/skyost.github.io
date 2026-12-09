@@ -3,6 +3,13 @@ import { ArrowUpRight, X } from '@lucide/vue'
 import { supportLinks } from '~/data/portfolio'
 
 const visible = defineModel<boolean>('visible', { required: true })
+// The dialog always shows a focus ring on the close button. Hide it when the dialog
+// was opened with a pointer, until the visitor uses the keyboard.
+const openedByPointer = ref(false)
+
+function onShow() {
+  openedByPointer.value = !document.activeElement?.matches(':focus-visible')
+}
 </script>
 
 <template>
@@ -14,7 +21,10 @@ const visible = defineModel<boolean>('visible', { required: true })
     :header="$t('support')"
     :close-button-props="{ 'aria-label': $t('close'), 'class': 'support-dialog-close' }"
     class="support-dialog"
+    :class="{ 'opened-by-pointer': openedByPointer }"
     :pt="{ mask: 'support-backdrop', header: 'support-dialog-header', title: 'support-dialog-title' }"
+    @show="onShow"
+    @keydown="openedByPointer = false"
   >
     <template #closeicon>
       <X
@@ -85,6 +95,10 @@ const visible = defineModel<boolean>('visible', { required: true })
 
   &:hover {
     background: var(--sage);
+  }
+
+  .opened-by-pointer &:focus-visible {
+    outline: none;
   }
 }
 
