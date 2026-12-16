@@ -1,16 +1,41 @@
 <script setup lang="ts">
 import { ArrowRight, ArrowUpRight } from '@lucide/vue'
-import { categories, github, projects, type Category } from '~/data/portfolio'
+import { categories, github, otherProjects, projects, pubDev, type Category, type Project } from '~/data/portfolio'
 
 const interactive = useInteractive()
 const category = ref<Category>('all')
 const projectGrid = useTemplateRef<HTMLElement>('projectGrid')
 useGridReflow(projectGrid, category)
 
-const visibleProjects = computed(() => {
-  const selected = category.value
-  return selected === 'all' ? projects : projects.filter(project => project.categories.includes(selected))
+const route = useRoute()
+const router = useRouter()
+const librariesOnly = computed(() => category.value === 'libraries')
+
+// The header and existing bookmarks link directly to the library filter.
+// Wait for hydration so both static locales start with the full catalogue.
+onMounted(() => {
+  watch(() => route.hash, (hash) => {
+    if (hash === '#libraries') category.value = 'libraries'
+    else if (hash === '#skills' || hash === '#other-projects' || (hash === '#projects' && librariesOnly.value)) {
+      category.value = 'all'
+    }
+  }, { immediate: true })
 })
+
+function selectCategory(selected: Category) {
+  category.value = selected
+  if (selected === 'libraries' || route.hash === '#libraries') {
+    router.replace({ query: route.query, hash: selected === 'libraries' ? '#libraries' : '#projects' })
+  }
+}
+
+function matchingProjects(items: Project[]) {
+  const selected = category.value
+  return selected === 'all' ? items : items.filter(project => project.categories.includes(selected))
+}
+
+const visibleProjects = computed(() => matchingProjects(librariesOnly.value ? otherProjects : projects))
+const visibleOthers = computed(() => librariesOnly.value ? [] : matchingProjects(otherProjects))
 </script>
 
 <template>
@@ -19,7 +44,10 @@ const visibleProjects = computed(() => {
     class="wrap catalog section"
     aria-labelledby="projects-title"
   >
-    <div class="catalog-heading">
+    <div
+      id="libraries"
+      class="catalog-heading"
+    >
       <h2
         id="projects-title"
         v-entrance
@@ -39,7 +67,7 @@ const visibleProjects = computed(() => {
           :label="$t(`projects.categories.${item}`)"
           type="button"
           class="filter"
-          @click="category = item"
+          @click="selectCategory(item)"
         />
       </div>
     </div>
@@ -47,7 +75,7 @@ const visibleProjects = computed(() => {
       class="visually-hidden"
       role="status"
     >
-      {{ $t('projects.count', visibleProjects.length) }}
+      {{ $t('projects.count', visibleProjects.length + visibleOthers.length) }}
     </p>
     <div
       ref="projectGrid"
@@ -62,20 +90,10 @@ const visibleProjects = computed(() => {
       >
         <a
           class="project-link"
+          :class="{ 'library-link': librariesOnly }"
           :href="project.url"
         >
-          <div
-            class="project-art"
-            :class="`art-${project.pattern}`"
-            :style="{ '--accent': project.accent }"
-          >
-            <img
-              :src="`/images/logos/${project.logo}`"
-              alt=""
-              width="96"
-              height="96"
-            >
-          </div>
+          <ProjectArt :project="project" />
           <h3 class="link-line">
             {{ project.name }} <ArrowUpRight :size="17" />
           </h3>
@@ -94,6 +112,7 @@ const visibleProjects = computed(() => {
         </div>
       </article>
       <a
+        v-if="!librariesOnly"
         id="project-github"
         v-entrance="category"
         :href="`${github.url}?tab=repositories`"
@@ -108,6 +127,41 @@ const visibleProjects = computed(() => {
         <span class="link-line">{{ $t('projects.githubLink') }} <ArrowRight :size="16" /></span>
       </a>
     </div>
+    <a
+      v-if="librariesOnly"
+      class="pub-dev inline-link link-line"
+      :href="pubDev.url"
+    ><BrandIcon :path="pubDev.icon" /> {{ $t('projects.pubDev') }}</a>
+  </section>
+  <section
+    v-if="visibleOthers.length"
+    id="other-projects"
+    class="other-projects"
+    aria-labelledby="other-projects-title"
+  >
+    <!-- Keep the original skills section anchor working. -->
+    <div
+      id="skills"
+      class="wrap section"
+    >
+      <div class="catalog-heading">
+        <h2
+          id="other-projects-title"
+          v-entrance
+        >
+          {{ $t('otherProjects.title') }}
+        </h2>
+        <a
+          v-if="category === 'all'"
+          class="pub-dev inline-link link-line"
+          :href="pubDev.url"
+        ><BrandIcon :path="pubDev.icon" /> {{ $t('otherProjects.pubDev') }}</a>
+      </div>
+      <ProjectList
+        :projects="visibleOthers"
+        :category="category"
+      />
+    </div>
   </section>
 </template>
 
@@ -115,16 +169,25 @@ const visibleProjects = computed(() => {
 @use '~/assets/breakpoints' as *;
 @use '~/assets/motion';
 
-@function grid-pattern($color) {
-  $start: calc(50% - .5px);
-  $end: calc(50% + .5px);
-  $line: transparent $start, $color $start $end, transparent $end;
-
-  @return linear-gradient($line), linear-gradient(90deg, $line);
-}
-
 .catalog {
   border-top: 1px solid var(--rule);
+}
+
+#libraries {
+  scroll-margin-top: var(--section-space);
+}
+
+.other-projects {
+  background: var(--sage);
+  border-block: 1px solid var(--rule);
+}
+
+.pub-dev {
+  @include motion.move-child('.brand-icon', motion.$lifted-icon);
+}
+
+.catalog > .pub-dev {
+  margin-top: var(--space-xl);
 }
 
 .catalog-heading {
@@ -171,6 +234,10 @@ const visibleProjects = computed(() => {
   @include motion.move-child('.project-art::before', translate(5px, -2px) scale(1.06));
   @include motion.move-child('h3 svg', motion.$outgoing-arrow);
 
+  &.library-link {
+    @include motion.move-child(':deep(.project-art > *)', motion.$lifted-icon);
+  }
+
   h3 {
     display: flex;
     align-items: center;
@@ -184,68 +251,6 @@ const visibleProjects = computed(() => {
   color: var(--muted);
   max-width: 40ch;
   line-height: 1.55;
-}
-
-.project-art {
-  --mark: color-mix(in srgb, var(--accent) 24%, transparent);
-
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  aspect-ratio: 2.1;
-  border-radius: var(--radius-m);
-  background-color: color-mix(in srgb, var(--accent) 12%, var(--card));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent);
-
-  &::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    content: '';
-    background-image: var(--pattern);
-    background-size: var(--tile, auto);
-  }
-
-  img {
-    width: auto;
-    height: 55%;
-    max-width: 48%;
-    object-fit: contain;
-    filter: drop-shadow(0 3px 3px color-mix(in srgb, var(--ink) 9%, transparent));
-  }
-}
-
-.art-rings {
-  --pattern: repeating-radial-gradient(circle at 5% 110%, transparent 0 20px, var(--mark) 20px 21px);
-}
-
-.art-checks::before, .art-stars::before, .art-graph::before {
-  background-position: center;
-}
-
-.art-checks {
-  --pattern: #{grid-pattern(var(--mark))};
-  --tile: 16px 16px;
-}
-
-.art-stars {
-  --pattern: radial-gradient(ellipse, var(--mark) 1.3px, transparent 1.7px),
-    radial-gradient(ellipse, var(--mark) .8px, transparent 1.2px);
-  --tile: 23px 23px, 33px 33px;
-}
-
-.art-stripes {
-  --pattern: repeating-linear-gradient(125deg,
-    var(--mark) calc(50% - .5px) calc(50% + .5px),
-    transparent calc(50% + .5px) calc(50% + 23.5px));
-}
-
-.art-graph {
-  --pattern: #{grid-pattern(var(--mark))},
-    #{grid-pattern(color-mix(in srgb, var(--accent) 8%, transparent))};
-  --tile: 32px 32px, 32px 32px, 8px 8px, 8px 8px;
 }
 
 .store-links {
@@ -323,8 +328,8 @@ const visibleProjects = computed(() => {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .project-art {
-    aspect-ratio: 2.25;
+  .filters {
+    max-width: 19rem;
   }
 
   .filter {

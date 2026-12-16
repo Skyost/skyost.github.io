@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 32 32" role="img" aria-labelledby="title">
+  <title id="title">Think Dumb</title>
+  <path fill="#FFD66B" stroke="#392905" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+        d="M15,10.5 H33 Q37.5,10.5 37.5,15 V27 L27,37.5 H15 Q10.5,37.5 10.5,33 V15 Q10.5,10.5 15,10.5 Z M27,37.5 V31 Q27,27 31,27 H37.5"/>
+</svg>

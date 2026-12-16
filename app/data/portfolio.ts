@@ -1,27 +1,20 @@
 import type { Component } from 'vue'
-import { FolderKey, Radio, Star } from '@lucide/vue'
+import { FolderKey } from '@lucide/vue'
 import { siAppstore, siBluesky, siDart, siGithub, siGoogleplay, siKofi, siPaypal, siX } from 'simple-icons'
 
-export const categories = ['all', 'apps', 'education', 'games'] as const
+export const categories = ['all', 'apps', 'education', 'games', 'libraries'] as const
 export type Category = typeof categories[number]
 
-interface Project {
+export type Project = {
   id: string
   name: string
   url: string
-  logo: string
   accent: string
-  pattern: 'rings' | 'checks' | 'stars' | 'stripes' | 'graph'
+  pattern: 'rings' | 'checks' | 'stars' | 'stripes' | 'graph' | 'nodes' | 'bubbles' | 'trails'
+    | 'waves' | 'diamonds' | 'space' | 'dots' | 'grid' | 'paper'
   categories: Exclude<Category, 'all'>[]
   stores?: { name: string, url: string }[]
-}
-
-interface Library {
-  id: string
-  name: string
-  package: string
-  icon: Component
-}
+} & ({ logo: string } | { icon: Component })
 
 export const projects: Project[] = [
   {
@@ -86,10 +79,88 @@ export const projects: Project[] = [
   }
 ]
 
-export const libraries: Library[] = [
-  { id: 'bonsoir', name: 'Bonsoir', package: 'bonsoir', icon: Radio },
-  { id: 'rate', name: 'Rate My App', package: 'rate_my_app', icon: Star },
-  { id: 'storage', name: 'Simple Secure Storage', package: 'simple_secure_storage', icon: FolderKey }
+export const otherProjects: Project[] = [
+  {
+    id: 'agreg',
+    name: 'agreg.skyost.eu',
+    url: 'https://agreg.skyost.eu/',
+    logo: 'agreg.png',
+    accent: '#318b80',
+    pattern: 'nodes',
+    categories: ['education']
+  },
+  {
+    id: 'bonsoir',
+    name: 'Bonsoir',
+    url: 'https://bonsoir.skyost.eu',
+    logo: 'bonsoir.svg',
+    accent: 'var(--blue)',
+    pattern: 'waves',
+    categories: ['libraries']
+  },
+  {
+    id: 'think',
+    name: 'Think Dumb',
+    url: 'https://github.com/Skyost/ThinkDumb',
+    logo: 'think-dumb.svg',
+    accent: '#c38d22',
+    pattern: 'paper',
+    categories: ['apps']
+  },
+  {
+    id: 'five',
+    name: 'Five Little Killer Stories',
+    url: 'https://github.com/Skyost/FiveLittleKillerStories',
+    logo: 'five-little-killer-stories.png',
+    accent: '#b26136',
+    pattern: 'diamonds',
+    categories: ['games']
+  },
+  {
+    id: 'mathonaut',
+    name: 'Mathonaut',
+    url: 'https://mathonaut.skyost.eu/',
+    logo: 'mathonaut.png',
+    accent: 'var(--blue-dark)',
+    pattern: 'space',
+    categories: ['games']
+  },
+  {
+    id: 'beerstory',
+    name: 'Beerstory',
+    url: 'https://github.com/Beerstory/',
+    logo: 'beerstory.png',
+    accent: 'var(--success)',
+    pattern: 'bubbles',
+    categories: ['apps']
+  },
+  {
+    id: 'rate',
+    name: 'Rate My App',
+    url: 'https://pub.dev/packages/rate_my_app',
+    logo: 'rate-my-app.svg',
+    accent: '#c09116',
+    pattern: 'dots',
+    categories: ['libraries']
+  },
+  {
+    id: 'storage',
+    name: 'Simple Secure Storage',
+    url: 'https://pub.dev/packages/simple_secure_storage',
+    icon: FolderKey,
+    accent: '#30715d',
+    pattern: 'grid',
+    categories: ['libraries']
+  },
+  {
+    id: 'iprof',
+    name: 'Better I-Prof',
+    url: 'https://hdelaunay.forge.apps.education.fr/betteriprof/',
+    logo: 'better-iprof.svg',
+    accent: '#6556c6',
+    pattern: 'trails',
+    categories: ['education']
+  }
 ]
 
 export const pubDev = { url: 'https://pub.dev/publishers/skyost.eu/packages', icon: siDart.path }

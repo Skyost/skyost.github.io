@@ -8,7 +8,6 @@ const supportVisible = ref(false)
     <main id="content">
       <ProfileHero />
       <ProjectGallery />
-      <LibraryShelf />
       <ContactSection @open-support="supportVisible = true" />
     </main>
     <SiteFooter @open-support="supportVisible = true" />

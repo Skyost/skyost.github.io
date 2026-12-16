@@ -4,7 +4,7 @@ import { ArrowDown } from '@lucide/vue'
 const fullName = 'Hugo Delaunay'
 const nickname = 'Skyost'
 const showPhoto = useState('hero-show-photo', () => false)
-const primaryName = computed(() => showPhoto.value ? nickname : fullName)
+const primaryName = computed(() => showPhoto.value ? fullName : nickname)
 </script>
 
 <template>
@@ -49,7 +49,7 @@ const primaryName = computed(() => showPhoto.value ? nickname : fullName)
         lang="en"
         translate="no"
       >
-        <small>a.k.a.</small> {{ showPhoto ? fullName : nickname }},
+        <small>a.k.a.</small> {{ showPhoto ? nickname : fullName }},
         <br>Yet Another Developer<span>.</span>
       </p>
       <p class="intro-copy">

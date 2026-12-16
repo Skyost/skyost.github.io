@@ -17,16 +17,62 @@ test('the static root hydrates before selecting French and remembers an explicit
   expect(warnings).toEqual([])
 })
 
-test('the catalogue and libraries are reachable on a narrow screen', async ({ page }) => {
+test('the catalogue filters both sections on a narrow screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 })
   await page.goto('/fr/')
   await expect(page.getByText(/Yet Another Developer/)).toBeInViewport()
-  await expect(page.getByRole('link', { name: 'Bibliothèques', exact: true })).toBeVisible()
+  const others = page.getByRole('region', { name: 'Mes autres projets' })
+  const count = page.locator('#projects').getByRole('status')
+  const titles = others.getByRole('heading', { level: 3 })
+  await expect(titles).toHaveText([
+    'agreg.skyost.eu', 'Bonsoir', 'Think Dumb', 'Five Little Killer Stories', 'Mathonaut',
+    'Beerstory', 'Rate My App', 'Simple Secure Storage', 'Better I-Prof'
+  ])
+  await expect(count).toHaveText('14 projets affichés')
+  await expect(page.getByRole('link', { name: /Sur GitHub.*Voir mes dépôts/ })).toHaveAttribute('href', 'https://github.com/Skyost?tab=repositories')
+  await expect(page.getByRole('link', { name: /Bonsoir/ })).toHaveAttribute('href', 'https://bonsoir.skyost.eu')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+
   await page.getByRole('button', { name: 'Enseignement' }).click()
   await expect(page.locator('.project-card h3')).toHaveText(['Café Latte', 'Mes cours de maths'])
-  await expect(page.getByRole('link', { name: /Voir mes dépôts/ })).toHaveAttribute('href', /tab=repositories/)
-  await expect(page.getByRole('link', { name: /Bonsoir/ })).toHaveAttribute('href', 'https://pub.dev/packages/bonsoir')
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  await expect(titles).toHaveText(['agreg.skyost.eu', 'Better I-Prof'])
+  await expect(count).toHaveText('4 projets affichés')
+  await page.getByRole('button', { name: 'Jeux' }).click()
+  await expect(titles).toHaveText(['Five Little Killer Stories', 'Mathonaut'])
+  await expect(count).toHaveText('3 projets affichés')
+  await page.getByRole('button', { name: 'Applications' }).click()
+  await expect(titles).toHaveText(['Think Dumb', 'Beerstory'])
+  await expect(count).toHaveText('5 projets affichés')
+})
+
+test('the libraries shortcut and filter share one gallery in both languages', async ({ page }) => {
+  await page.goto('/fr/?from=portfolio')
+  async function checkLogos() {
+    for (const [name, file] of [['Bonsoir', 'bonsoir.svg'], ['Rate My App', 'rate-my-app.svg']]) {
+      const logo = page.getByRole('link', { name }).locator('img')
+      await expect(logo).toHaveAttribute('src', `/images/logos/${file}`)
+      await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+    }
+  }
+  await checkLogos()
+  await page.getByRole('link', { name: 'Bibliothèques', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Bibliothèques' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.project-card h3')).toHaveText(['Bonsoir', 'Rate My App', 'Simple Secure Storage'])
+  await checkLogos()
+  await expect(page.locator('#other-projects')).toHaveCount(0)
+  await expect(page.locator('#projects').getByRole('status')).toHaveText('3 projets affichés')
+  await expect(page.locator('.pub-dev')).toHaveAttribute('href', 'https://pub.dev/publishers/skyost.eu/packages')
+
+  await page.getByRole('link', { name: 'Read in English' }).click()
+  await expect(page).toHaveURL('/?from=portfolio#libraries')
+  await expect(page.getByRole('button', { name: 'Libraries' })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'All', exact: true }).press('Enter')
+  await expect(page).toHaveURL('/?from=portfolio#projects')
+  await expect(page.getByRole('region', { name: 'My other projects' }).getByRole('listitem')).toHaveCount(9)
+  await expect(page.getByRole('link', { name: /On GitHub.*Browse my repositories/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Libraries' }).press('Space')
+  await expect(page).toHaveURL('/?from=portfolio#libraries')
+  await expect(page.getByRole('link', { name: 'Rate My App' })).toHaveAttribute('href', 'https://pub.dev/packages/rate_my_app')
 })
 
 test('scrolling a project into reading view reveals it once', async ({ page }) => {
@@ -88,18 +134,24 @@ test('filter reflow can be interrupted and respects reduced motion', async ({ pa
   expect(await page.locator('.project-grid').evaluate(grid => grid.getAnimations({ subtree: true }).length)).toBe(0)
 })
 
-test('library and contact icons respond to keyboard focus and the motion preference', async ({ page }) => {
+test('project, library and contact icons respond to keyboard focus and the motion preference', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/fr/#libraries')
-  const bonsoir = page.getByRole('link', { name: /Bonsoir/ })
+  await page.goto('/fr/#skills')
   await page.locator('.pub-dev').focus()
   await page.keyboard.press('Tab')
-  await expect(bonsoir).toBeFocused()
-  await expect(bonsoir.locator('.library-arrow')).not.toHaveCSS('transform', 'none')
-  await expect(bonsoir.locator('.library-symbol svg')).not.toHaveCSS('transform', 'none')
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect(bonsoir.locator('.library-arrow')).toHaveCSS('transform', 'none')
-  await expect(bonsoir.locator('.library-symbol svg')).toHaveCSS('transform', 'none')
+  await expect(page.getByRole('link', { name: /agreg.skyost.eu/ })).toBeFocused()
+  for (const name of [/agreg.skyost.eu/, /Bonsoir/]) {
+    const link = page.getByRole('link', { name })
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await link.focus()
+    const icon = link.locator('.project-art > *')
+    const arrow = link.locator('.project-arrow')
+    await expect(arrow).not.toHaveCSS('transform', 'none')
+    await expect(icon).not.toHaveCSS('transform', 'none')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(arrow).toHaveCSS('transform', 'none')
+    await expect(icon).toHaveCSS('transform', 'none')
+  }
 
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   const social = page.getByRole('link', { name: 'Bluesky', exact: true })
@@ -117,23 +169,31 @@ test('switching portraits swaps the name and alias and keeps the selected portra
   await page.goto('/fr/')
   const heading = page.getByRole('heading', { level: 1 })
   const motto = page.locator('#intro-motto')
-  const caption = page.locator('.front .caption')
-  await expect(heading).toHaveText('Hugo Delaunay')
-  await expect(motto).toContainText('a.k.a. Skyost')
-  await expect(caption).toHaveText('Skyost')
+  const front = page.locator('.portrait-switch .front')
 
+  async function expectAvatar() {
+    await expect(heading).toHaveText('Skyost')
+    await expect(motto).toContainText('a.k.a. Hugo Delaunay')
+    await expect(front.locator('img')).toHaveAttribute('src', '/images/skyost.webp')
+    await expect(front.locator('.caption')).toHaveText('Skyost')
+  }
+
+  async function expectPhoto(caption: string) {
+    await expect(heading).toHaveText('Hugo Delaunay')
+    await expect(motto).toContainText('a.k.a. Skyost')
+    await expect(front.locator('img')).toHaveAttribute('src', '/images/hugo-delaunay.jpg')
+    await expect(front.locator('.caption')).toHaveText(caption)
+  }
+
+  await expectAvatar()
   await page.getByRole('button', { name: 'Voir ma photo' }).press('Enter')
-  await expect(heading).toHaveText('Skyost')
-  await expect(motto).toContainText('a.k.a. Hugo Delaunay')
-  await expect(caption).toHaveText('Moi (Hugo D.)')
+  await expectPhoto('Moi (Hugo D.)')
 
   await page.getByRole('link', { name: 'Read in English' }).click()
   await expect(page).toHaveURL(/\/$/)
-  await expect(caption).toHaveText('Me (Hugo D.)')
-  await expect(heading).toHaveText('Skyost')
+  await expectPhoto('Me (Hugo D.)')
   await page.getByRole('button', { name: 'Back to my avatar' }).press('Space')
-  await expect(heading).toHaveText('Hugo Delaunay')
-  await expect(caption).toHaveText('Skyost')
+  await expectAvatar()
   await expect(page.getByRole('button', { name: 'See my photo' })).toBeFocused()
 })
 

@@ -24,24 +24,33 @@ export default {
   projects: {
     title: 'My projects',
     filters: 'Filter projects',
-    categories: { all: 'All', apps: 'Apps', education: 'Education', games: 'Games' },
+    categories: { all: 'All', apps: 'Apps', education: 'Education', games: 'Games', libraries: 'Libraries' },
     count: 'No projects shown | One project shown | {count} projects shown',
     focale: 'A photo and vector editor for retouching pictures, drawing and working with layers.',
     cafe: 'The teaching planner I use to prepare lessons and organise my week.',
     werewolf: 'Play Werewolf with friends. One phone is all you need to run the game.',
     authenticator: 'An open-source app to generate and sync your two-factor authentication codes.',
     maths: 'My maths lessons, classroom activities and worked exercises, ready to read or print.',
-    githubTitle: 'What else?',
-    githubIntro: 'I also share my tools, experiments and their source code on GitHub.',
-    githubLink: 'Browse my repositories'
-  },
-  libraries: {
-    title: 'My libraries',
-    all: 'See all my packages on pub.dev',
-    intro: 'I also publish building blocks for other developers to use in their Flutter apps.',
     bonsoir: 'Find services on the local network and broadcast your own.',
     rate: 'Invite people to rate an app when the time is right.',
-    storage: 'A simple and secure storage system for Flutter.'
+    storage: 'A simple and secure storage system for Flutter.',
+    githubTitle: 'On GitHub',
+    githubIntro: 'Source code for my projects, tools I use and a few experiments in progress.',
+    githubLink: 'Browse my repositories',
+    pubDev: 'All my libraries on pub.dev'
+  },
+  otherProjects: {
+    title: 'My other projects',
+    pubDev: 'My libraries on pub.dev',
+    agreg: 'My resources for the French maths agrégation.',
+    beerstory: 'A tasting journal to remember your favourite beers.',
+    iprof: 'A browser extension that gives I-Prof a fresh look.',
+    bonsoir: 'Discover local network services with Flutter.',
+    five: 'A pixel art horror game around a campfire.',
+    mathonaut: 'Practise mental maths in a spacesuit.',
+    rate: 'Invite users to rate a Flutter app.',
+    storage: 'Store sensitive data in a Flutter app.',
+    think: 'A sticky note to pin on Android or Linux.'
   },
   contact: {
     title: 'Get in touch',
