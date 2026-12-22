@@ -48,7 +48,7 @@ export default {
     five: 'A pixel art horror game around a campfire.',
     mathonaut: 'Practise mental maths in a spacesuit.',
     rate: 'Invite users to rate a Flutter app.',
-    revise: 'Maths quizzes in French.',
+    revise: 'Maths quizzes in French with worked solutions.',
     think: 'A sticky note to pin on Android or Linux.'
   },
   contact: {

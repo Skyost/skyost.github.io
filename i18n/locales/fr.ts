@@ -48,7 +48,7 @@ export default {
     five: 'Un jeu d’horreur en pixel art, au coin du feu.',
     mathonaut: 'Du calcul mental en combinaison spatiale.',
     rate: 'Inviter les utilisateurs à noter une application Flutter.',
-    revise: 'Des quiz de maths corrigés.',
+    revise: 'Des quiz de maths corrigés, du collège au lycée.',
     think: 'Un pense-bête à épingler sur Android ou Linux.'
   },
   contact: {
