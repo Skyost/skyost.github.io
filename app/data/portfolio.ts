@@ -78,7 +78,7 @@ export const projects: Project[] = [
   }
 ]
 
-export const otherProjects: Project[] = [
+export const otherProjects: Omit<Project, 'stores'>[] = [
   {
     id: 'agreg',
     name: 'agreg.skyost.eu',
@@ -149,10 +149,7 @@ export const otherProjects: Project[] = [
     logo: 'revise-tes-maths.png',
     accent: '#417077',
     pattern: 'grid',
-    categories: ['apps', 'education'],
-    stores: [
-      { name: 'App Store', url: 'https://apps.apple.com/app/id6848731253' }
-    ]
+    categories: ['apps', 'education']
   },
   {
     id: 'iprof',

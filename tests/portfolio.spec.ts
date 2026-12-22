@@ -31,9 +31,10 @@ test('the catalogue filters both sections on a narrow screen', async ({ page }) 
   await expect(count).toHaveText('14 projets affichés')
   await expect(page.getByRole('link', { name: /Sur GitHub.*Voir mes dépôts/ })).toHaveAttribute('href', 'https://github.com/Skyost?tab=repositories')
   await expect(page.getByRole('link', { name: /Bonsoir/ })).toHaveAttribute('href', 'https://bonsoir.skyost.eu')
-  const revise = others.getByRole('listitem').filter({ hasText: 'Révise tes maths !' })
-  await expect(revise.getByRole('link', { name: /^Révise tes maths/ })).toHaveAttribute('href', 'https://revise.mes-cours-de-maths.fr/')
-  await expect(revise.getByRole('link', { name: /App Store/ })).toHaveAttribute('href', 'https://apps.apple.com/app/id6848731253')
+  for (const project of await others.getByRole('listitem').all()) {
+    await expect(project.getByRole('link')).toHaveCount(1)
+  }
+  await expect(others.getByRole('link', { name: /Révise tes maths !/ })).toHaveAttribute('href', 'https://revise.mes-cours-de-maths.fr/')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 
   await page.getByRole('button', { name: 'Enseignement' }).click()
