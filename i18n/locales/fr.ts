@@ -33,7 +33,6 @@ export default {
     maths: 'Mes cours, activités et exercices corrigés, à consulter en ligne ou à imprimer.',
     bonsoir: 'Découvrir les services du réseau local et y annoncer le sien.',
     rate: 'Inviter les utilisateurs à noter une application au moment choisi.',
-    storage: 'Un système de stockage simple et sécurisé pour Flutter.',
     githubTitle: 'Sur GitHub',
     githubIntro: 'Le code de mes projets, mes outils et quelques expériences en cours.',
     githubLink: 'Voir mes dépôts',
@@ -49,7 +48,7 @@ export default {
     five: 'Un jeu d’horreur en pixel art, au coin du feu.',
     mathonaut: 'Du calcul mental en combinaison spatiale.',
     rate: 'Inviter les utilisateurs à noter une application Flutter.',
-    storage: 'Stocker des données sensibles dans une application Flutter.',
+    revise: 'Des quiz de maths corrigés.',
     think: 'Un pense-bête à épingler sur Android ou Linux.'
   },
   contact: {

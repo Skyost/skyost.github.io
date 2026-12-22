@@ -26,23 +26,26 @@ test('the catalogue filters both sections on a narrow screen', async ({ page }) 
   const titles = others.getByRole('heading', { level: 3 })
   await expect(titles).toHaveText([
     'agreg.skyost.eu', 'Bonsoir', 'Think Dumb', 'Five Little Killer Stories', 'Mathonaut',
-    'Beerstory', 'Rate My App', 'Simple Secure Storage', 'Better I-Prof'
+    'Beerstory', 'Rate My App', 'Révise tes maths !', 'Better I-Prof'
   ])
   await expect(count).toHaveText('14 projets affichés')
   await expect(page.getByRole('link', { name: /Sur GitHub.*Voir mes dépôts/ })).toHaveAttribute('href', 'https://github.com/Skyost?tab=repositories')
   await expect(page.getByRole('link', { name: /Bonsoir/ })).toHaveAttribute('href', 'https://bonsoir.skyost.eu')
+  const revise = others.getByRole('listitem').filter({ hasText: 'Révise tes maths !' })
+  await expect(revise.getByRole('link', { name: /^Révise tes maths/ })).toHaveAttribute('href', 'https://revise.mes-cours-de-maths.fr/')
+  await expect(revise.getByRole('link', { name: /App Store/ })).toHaveAttribute('href', 'https://apps.apple.com/app/id6848731253')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 
   await page.getByRole('button', { name: 'Enseignement' }).click()
   await expect(page.locator('.project-card h3')).toHaveText(['Café Latte', 'Mes cours de maths'])
-  await expect(titles).toHaveText(['agreg.skyost.eu', 'Better I-Prof'])
-  await expect(count).toHaveText('4 projets affichés')
+  await expect(titles).toHaveText(['agreg.skyost.eu', 'Révise tes maths !', 'Better I-Prof'])
+  await expect(count).toHaveText('5 projets affichés')
   await page.getByRole('button', { name: 'Jeux' }).click()
   await expect(titles).toHaveText(['Five Little Killer Stories', 'Mathonaut'])
   await expect(count).toHaveText('3 projets affichés')
   await page.getByRole('button', { name: 'Applications' }).click()
-  await expect(titles).toHaveText(['Think Dumb', 'Beerstory'])
-  await expect(count).toHaveText('5 projets affichés')
+  await expect(titles).toHaveText(['Think Dumb', 'Beerstory', 'Révise tes maths !'])
+  await expect(count).toHaveText('6 projets affichés')
 })
 
 test('the libraries shortcut and filter share one gallery in both languages', async ({ page }) => {
@@ -57,10 +60,10 @@ test('the libraries shortcut and filter share one gallery in both languages', as
   await checkLogos()
   await page.getByRole('link', { name: 'Bibliothèques', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Bibliothèques' })).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('.project-card h3')).toHaveText(['Bonsoir', 'Rate My App', 'Simple Secure Storage'])
+  await expect(page.locator('.project-card h3')).toHaveText(['Bonsoir', 'Rate My App'])
   await checkLogos()
   await expect(page.locator('#other-projects')).toHaveCount(0)
-  await expect(page.locator('#projects').getByRole('status')).toHaveText('3 projets affichés')
+  await expect(page.locator('#projects').getByRole('status')).toHaveText('2 projets affichés')
   await expect(page.locator('.pub-dev')).toHaveAttribute('href', 'https://pub.dev/publishers/skyost.eu/packages')
 
   await page.getByRole('link', { name: 'Read in English' }).click()

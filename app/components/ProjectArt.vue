@@ -12,16 +12,11 @@ defineProps<{ project: Project, compact?: boolean }>()
     aria-hidden="true"
   >
     <img
-      v-if="'logo' in project"
       :src="`/images/logos/${project.logo}`"
       alt=""
       width="96"
       height="96"
     >
-    <component
-      :is="project.icon"
-      v-else
-    />
   </div>
 </template>
 
@@ -63,19 +58,13 @@ defineProps<{ project: Project, compact?: boolean }>()
     background-position: center;
   }
 
-  img, svg {
+  img {
     display: block;
     width: auto;
     height: 55%;
     max-width: 48%;
     object-fit: contain;
     filter: drop-shadow(0 3px 3px color-mix(in srgb, var(--ink) 9%, transparent));
-  }
-
-  svg {
-    height: 50%;
-    color: var(--accent);
-    stroke-width: 1.55;
   }
 
   @include below($phone) {
@@ -87,16 +76,10 @@ defineProps<{ project: Project, compact?: boolean }>()
   aspect-ratio: 1;
   border-radius: var(--radius-s);
 
-  img, svg {
+  img {
     height: 58%;
     max-width: 76%;
     filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--ink) 9%, transparent));
-  }
-
-  svg {
-    height: 55%;
-    stroke-width: 1.9;
-    filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--card) 75%, transparent));
   }
 }
 
@@ -215,11 +198,12 @@ defineProps<{ project: Project, compact?: boolean }>()
 }
 
 .art-grid {
-  --tile: 26px 26px;
+  --tile: 18px 18px;
   --pattern: #{grid-pattern(color-mix(in srgb, var(--accent) 16%, transparent))};
 
-  &.compact {
-    --tile: 18px 18px;
+  img {
+    height: 100%;
+    max-width: 100%;
   }
 }
 

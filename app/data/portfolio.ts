@@ -1,20 +1,19 @@
-import type { Component } from 'vue'
-import { FolderKey } from '@lucide/vue'
 import { siAppstore, siBluesky, siDart, siGithub, siGoogleplay, siKofi, siPaypal, siX } from 'simple-icons'
 
 export const categories = ['all', 'apps', 'education', 'games', 'libraries'] as const
 export type Category = typeof categories[number]
 
-export type Project = {
+export interface Project {
   id: string
   name: string
   url: string
+  logo: string
   accent: string
   pattern: 'rings' | 'checks' | 'stars' | 'stripes' | 'graph' | 'nodes' | 'bubbles' | 'trails'
     | 'waves' | 'diamonds' | 'space' | 'dots' | 'grid' | 'paper'
   categories: Exclude<Category, 'all'>[]
   stores?: { name: string, url: string }[]
-} & ({ logo: string } | { icon: Component })
+}
 
 export const projects: Project[] = [
   {
@@ -144,13 +143,16 @@ export const otherProjects: Project[] = [
     categories: ['libraries']
   },
   {
-    id: 'storage',
-    name: 'Simple Secure Storage',
-    url: 'https://pub.dev/packages/simple_secure_storage',
-    icon: FolderKey,
-    accent: '#30715d',
+    id: 'revise',
+    name: 'Révise tes maths !',
+    url: 'https://revise.mes-cours-de-maths.fr/',
+    logo: 'revise-tes-maths.png',
+    accent: '#417077',
     pattern: 'grid',
-    categories: ['libraries']
+    categories: ['apps', 'education'],
+    stores: [
+      { name: 'App Store', url: 'https://apps.apple.com/app/id6848731253' }
+    ]
   },
   {
     id: 'iprof',

@@ -33,7 +33,6 @@ export default {
     maths: 'My maths lessons, classroom activities and worked exercises, ready to read or print.',
     bonsoir: 'Find services on the local network and broadcast your own.',
     rate: 'Invite people to rate an app when the time is right.',
-    storage: 'A simple and secure storage system for Flutter.',
     githubTitle: 'On GitHub',
     githubIntro: 'Source code for my projects, tools I use and a few experiments in progress.',
     githubLink: 'Browse my repositories',
@@ -49,7 +48,7 @@ export default {
     five: 'A pixel art horror game around a campfire.',
     mathonaut: 'Practise mental maths in a spacesuit.',
     rate: 'Invite users to rate a Flutter app.',
-    storage: 'Store sensitive data in a Flutter app.',
+    revise: 'Maths quizzes in French.',
     think: 'A sticky note to pin on Android or Linux.'
   },
   contact: {

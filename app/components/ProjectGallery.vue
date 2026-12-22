@@ -80,6 +80,7 @@ const visibleOthers = computed(() => librariesOnly.value ? [] : matchingProjects
     <div
       ref="projectGrid"
       class="project-grid"
+      :class="{ 'library-grid': librariesOnly }"
     >
       <article
         v-for="project in visibleProjects"
@@ -90,7 +91,6 @@ const visibleOthers = computed(() => librariesOnly.value ? [] : matchingProjects
       >
         <a
           class="project-link"
-          :class="{ 'library-link': librariesOnly }"
           :href="project.url"
         >
           <ProjectArt :project="project" />
@@ -99,17 +99,7 @@ const visibleOthers = computed(() => librariesOnly.value ? [] : matchingProjects
           </h3>
         </a>
         <p>{{ $t(`projects.${project.id}`) }}</p>
-        <div
-          v-if="project.stores"
-          class="store-links"
-        >
-          <a
-            v-for="store in project.stores"
-            :key="store.name"
-            class="inline-link link-line"
-            :href="store.url"
-          >{{ store.name }}</a>
-        </div>
+        <ProjectStores :project="project" />
       </article>
       <a
         v-if="!librariesOnly"
@@ -228,13 +218,17 @@ const visibleOthers = computed(() => librariesOnly.value ? [] : matchingProjects
   gap: clamp(1.6rem, 3vw, 2.75rem) clamp(1rem, 2vw, 1.65rem);
 }
 
+.library-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .project-link {
   display: block;
 
   @include motion.move-child('.project-art::before', translate(5px, -2px) scale(1.06));
   @include motion.move-child('h3 svg', motion.$outgoing-arrow);
 
-  &.library-link {
+  .library-grid & {
     @include motion.move-child(':deep(.project-art > *)', motion.$lifted-icon);
   }
 
@@ -251,17 +245,6 @@ const visibleOthers = computed(() => librariesOnly.value ? [] : matchingProjects
   color: var(--muted);
   max-width: 40ch;
   line-height: 1.55;
-}
-
-.store-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-l);
-  margin-top: var(--space-3xs);
-
-  a {
-    padding-block: var(--space-2xs);
-  }
 }
 
 .github-card {

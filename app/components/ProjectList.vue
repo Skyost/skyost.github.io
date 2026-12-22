@@ -18,7 +18,10 @@ useGridReflow(list, () => props.category)
       :key="project.id"
       v-entrance="category"
     >
-      <a :href="project.url">
+      <a
+        class="project-link"
+        :href="project.url"
+      >
         <ProjectArt
           :project="project"
           compact
@@ -32,6 +35,7 @@ useGridReflow(list, () => props.category)
           :size="17"
         />
       </a>
+      <ProjectStores :project="project" />
     </li>
   </ul>
 </template>
@@ -51,20 +55,47 @@ useGridReflow(list, () => props.category)
   list-style: none;
 
   li {
+    min-height: 7.6rem;
     border-top: 1px solid var(--rule);
   }
 
-  a {
+  .project-link {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    min-height: 7.6rem;
     height: 100%;
     padding-block: var(--item-space);
 
     @include motion.move-child('.project-art::before', translate(2px, -1px) scale(1.1));
     @include motion.move-child(':deep(.project-art > *)', motion.$lifted-icon);
     @include motion.move-child('.project-arrow', motion.$outgoing-arrow);
+  }
+
+  // Keep the icon and arrow centred across the description and store links.
+  li:has(.store-links) {
+    display: grid;
+    grid-template: auto auto / auto minmax(0, 1fr) auto;
+    align-content: center;
+    padding-block: var(--space-s);
+
+    .project-link {
+      grid-area: 1 / 1 / -1 / -1;
+      grid-template: subgrid / subgrid;
+      padding-block: 0;
+    }
+
+    .project-art {
+      grid-area: 1 / 1 / -1 / 2;
+    }
+
+    .project-arrow {
+      grid-area: 1 / 3 / -1 / 4;
+    }
+
+    .store-links {
+      grid-area: 2 / 2 / -1 / -1;
+      margin-top: 0;
+    }
   }
 
   h3 {
@@ -95,7 +126,7 @@ useGridReflow(list, () => props.category)
   .project-list {
     --item-space: var(--space-m);
 
-    a {
+    li {
       min-height: 0;
     }
 

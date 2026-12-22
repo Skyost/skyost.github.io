@@ -11,9 +11,9 @@ teach maths in my everyday life. This is the source of my portfolio, available i
 
 | Collection | What you’ll find |
 | --- | --- |
-| For the classroom | My teaching planner, [Café Latte](https://cafe-latte.fr/), and the lessons, activities and worked exercises I publish on [Mes cours de maths](https://mes-cours-de-maths.fr/). |
+| For the classroom | Plan lessons with [Café Latte](https://cafe-latte.fr/), find activities and worked exercises on [Mes cours de maths](https://mes-cours-de-maths.fr/) or practise with [Révise tes maths !](https://revise.mes-cours-de-maths.fr/). |
 | Apps and games | Edit photos and vector artwork with [Focale](https://focale-editor.app/), sync two-factor codes with [Open Authenticator](https://openauthenticator.app/) or pass a phone around the table for a game of [Mobile Werewolf](https://werewolf.skyost.eu/). |
-| Flutter libraries | Discover local network services with [Bonsoir](https://pub.dev/packages/bonsoir), ask for ratings with [Rate My App](https://pub.dev/packages/rate_my_app) or store secrets with [Simple Secure Storage](https://pub.dev/packages/simple_secure_storage). |
+| Flutter libraries | Discover local network services with [Bonsoir](https://pub.dev/packages/bonsoir) or ask for ratings with [Rate My App](https://pub.dev/packages/rate_my_app). |
 
 [Browse my other projects on GitHub](https://github.com/Skyost?tab=repositories)
 
