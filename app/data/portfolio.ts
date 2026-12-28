@@ -127,7 +127,7 @@ export const otherProjects: Omit<Project, 'stores'>[] = [
   {
     id: 'beerstory',
     name: 'Beerstory',
-    url: 'https://github.com/Beerstory/',
+    url: 'https://github.com/Skyost/Beerstory/',
     logo: 'beerstory.png',
     accent: 'var(--success)',
     pattern: 'bubbles',
